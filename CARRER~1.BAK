@@ -1,0 +1,79 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <conio.h>
+#include <time.h>
+#include <dos.h>
+
+int v, g1, g2, g3, g4, g5;
+int usuario, ganador;
+char respuesta;
+void main()
+{
+clrscr();
+    do{
+    clrscr();
+    randomize();
+    g1=1; g2=1; g3=1; g4=1; g5=1;
+    textcolor(14);  gotoxy(g1,10); cprintf("OOO");
+    textcolor(10);  gotoxy(g2,13); cprintf("OOO");
+    textcolor(11);  gotoxy(g3,16); cprintf("OOO");
+    textcolor(12);  gotoxy(g4,19); cprintf("OOO");
+    textcolor(13);  gotoxy(g5,22); cprintf("OOO");
+    //}while()
+    do{
+       textcolor(0); gotoxy(g1,10); cprintf("OOO");
+       textcolor(0); gotoxy(g2,13); cprintf("OOO");
+       textcolor(0); gotoxy(g3,16); cprintf("OOO");
+       textcolor(0); gotoxy(g4,19); cprintf("OOO");
+       textcolor(0); gotoxy(g5,22); cprintf("OOO");
+       v=rand()%3; g1+=v;
+       textcolor(14); gotoxy(g1,10); cprintf("OOO");
+       v=rand()%3; g2+=v;
+       textcolor(10); gotoxy(g2,13); cprintf("OOO");
+       v=rand()%3; g3+=v;
+       textcolor(11); gotoxy(g3,16); cprintf("OOO");
+       v=rand()%3; g4+=v;
+       textcolor(12); gotoxy(g4,19); cprintf("OOO");
+       v=rand()%3; g5+=v;
+       textcolor(13); gotoxy(g5,22); cprintf("OOO");
+       delay(50);
+      }while(g1<75 && g2<75 && g3<75 && g4<75 && g5<75);
+
+   textcolor(142);
+   if(g1>g2 && g1>g3 && g1>g4 && g1>g5){
+	gotoxy(25,11);
+	cprintf("El gusano de NOMBRE ha ganado");
+	ganador=1;
+   }
+   else if(g2>g1 && g2>g3 && g2>g4 && g2>g5){
+	gotoxy(25,11);
+	cprintf("El gusano de NOMBRE ha ganado");
+	ganador=2;
+   }
+   else if(g3>g1 && g3>g2 && g3>g4 && g3>g5){
+	gotoxy(25,11);
+	cprintf("El gusano de NOMBRE ha ganado");
+	ganador=3;
+   }
+   else if(g4>g1 && g4>g2 && g4>g3 && g4>g5){
+	gotoxy(25,11);
+	cprintf("El gusano de NOMBRE ha ganado");
+	ganador=4;
+   }
+   else if(g5>g1 && g5>g2 && g5>g3 && g5>g4){
+	gotoxy(25,11);
+	cprintf("El gusano de NOMBRE ha ganado");
+	ganador=5;
+   }
+   else{gotoxy(35,11);printf("EMPATE");}
+
+
+
+ getch(),
+ textcolor(15);
+ //do{
+ gotoxy(3,5); cprintf("Desea Seguir Jugando? [S] : [N]   ");
+ respuesta=getche();
+ }while(respuesta != 'n' && respuesta != 'N');
+
+}
